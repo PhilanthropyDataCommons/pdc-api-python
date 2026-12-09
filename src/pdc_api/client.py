@@ -31,6 +31,8 @@ from pdc_api.models import (
 )
 from pdc_api.transport import APISession
 
+_MAX_PAGE_SIZE = 1000
+
 
 def _iterate_pages(
     session: APISession,
@@ -63,7 +65,7 @@ def _iterate_pages(
 def get_base_fields(session: APISession) -> list[BaseField]:
     return [
         BaseField.model_validate(entry)
-        for payload in _iterate_pages(session, endpoint="baseFields", count_per_page=10_000)
+        for payload in _iterate_pages(session, endpoint="baseFields", count_per_page=_MAX_PAGE_SIZE)
         for entry in payload["entries"]
     ]
 
