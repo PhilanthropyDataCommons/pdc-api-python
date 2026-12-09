@@ -4,7 +4,7 @@ This project follows [Semantic Versioning](https://semver.org). Until 1.0, a min
 
 PDC does not bump its spec version for every API change, so each entry names the spec version and the date the spec was downloaded.
 
-## Unreleased
+## 0.5.1 (2026-12-09)
 
 - `get_base_fields` requests 1,000 base fields per page, the most PDC now allows, and pages through the rest. It previously asked for 10,000 in one page, which PDC rejects with a 400 since [service#2689](https://github.com/PhilanthropyDataCommons/service/pull/2689).
 
