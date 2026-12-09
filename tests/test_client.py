@@ -40,18 +40,27 @@ from pdc_api.testing import (
 
 
 class TestGetBaseFields:
-    # PDC sorts /baseFields only by created_at, which ties, so paging can repeat or skip fields.
     def test_fetches_every_field_in_one_page(self, session, add_json_response):
         payload = {"entries": [_basefield(f"f{i}") for i in range(75)], "total": 75}
-        add_json_response(path="/baseFields", payload=payload, query_params={"_page": 1, "_count": 10_000})
+        add_json_response(path="/baseFields", payload=payload, query_params={"_page": 1, "_count": 1000})
 
         result = get_base_fields(session)
 
         assert [b.short_code for b in result] == [f"f{i}" for i in range(75)]
 
+    def test_pages_past_pdc_maximum_page_size(self, session, add_json_response):
+        page_1 = bundle([_basefield(f"f{i}") for i in range(1000)], total=1001)
+        page_2 = bundle([_basefield("f1000")], total=1001)
+        add_json_response(path="/baseFields", payload=page_1, query_params={"_page": 1, "_count": 1000})
+        add_json_response(path="/baseFields", payload=page_2, query_params={"_page": 2, "_count": 1000})
+
+        result = get_base_fields(session)
+
+        assert [b.short_code for b in result] == [f"f{i}" for i in range(1001)]
+
     def test_validates_date_and_date_time_data_types(self, session, add_json_response):
         payload = {"entries": [_basefield("d", data_type="date"), _basefield("dt", data_type="date_time")], "total": 2}
-        add_json_response(path="/baseFields", payload=payload, query_params={"_page": 1, "_count": 10_000})
+        add_json_response(path="/baseFields", payload=payload, query_params={"_page": 1, "_count": 1000})
 
         result = get_base_fields(session)
 
