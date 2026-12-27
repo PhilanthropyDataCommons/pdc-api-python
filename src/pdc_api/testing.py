@@ -159,8 +159,8 @@ def organization_payload(
         "changemaker": changemaker,
         "funder": funder,
         "dataProvider": data_provider,
-        "members": members,
-        "formerMembers": former_members,
+        "members": members or [],
+        "formerMembers": former_members or [],
     }
 
 

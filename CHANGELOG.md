@@ -4,6 +4,14 @@ This project follows [Semantic Versioning](https://semver.org). Until 1.0, a min
 
 PDC does not bump its spec version for every API change, so each entry names the spec version and the date the spec was downloaded.
 
+## Unreleased
+
+Spec: PDC 0.44.0, downloaded 2026-12-27.
+
+Breaking: `Organization.members` and `Organization.former_members` are now always lists. PDC returns an empty list instead of null when the caller may not see membership, so code can no longer tell hidden membership from an organization with no members. Both fields are also required, so code that builds an `Organization` without them must add them.
+
+- `pdc_api.testing.organization_payload` returns empty lists for `members` and `former_members` by default.
+
 ## 0.5.1 (2026-12-09)
 
 - `get_base_fields` requests 1,000 base fields per page, the most PDC now allows, and pages through the rest. It previously asked for 10,000 in one page, which PDC rejects with a 400 since [service#2689](https://github.com/PhilanthropyDataCommons/service/pull/2689).

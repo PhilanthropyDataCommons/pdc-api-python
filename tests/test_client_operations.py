@@ -148,18 +148,9 @@ class TestGetOrganizationByKeycloakId:
 
         result = get_organization_by_keycloak_id(session, keycloak_id=ORG_ID)
 
-        assert result.members is not None
         assert [str(member.keycloak_user_id) for member in result.members] == [USER_ID]
         assert result.members[0].disabled_at == datetime(2026, 11, 19, 20, 11, 38, tzinfo=UTC)
         assert result.former_members == []
-
-    def test_keeps_members_null_when_hidden_from_the_caller(self, session, add_organization_response):
-        add_organization_response(keycloak_id=ORG_ID)
-
-        result = get_organization_by_keycloak_id(session, keycloak_id=ORG_ID)
-
-        assert result.members is None
-        assert result.former_members is None
 
 
 class TestGetApplicationForm:
