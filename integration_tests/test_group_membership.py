@@ -60,10 +60,6 @@ def changemaker_managed_by(api_session):
 
 
 class TestPermissionsPerToken:
-    @pytest.mark.xfail(
-        strict=True,
-        reason="PhilanthropyDataCommons/service#2617: a token's user-group grants leak into the user's other tokens",
-    )
     def test_permissions_follow_only_the_current_tokens_org(
         self, user_in_two_orgs, changemaker_managed_by, session_narrowed_to
     ):
