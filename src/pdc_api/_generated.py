@@ -791,13 +791,12 @@ class Organization(BaseSchema):
         ),
     ] = None
     former_members: Annotated[
-        list[User] | None,
+        list[User],
         Field(
             alias="formerMembers",
-            description="The organization's former members, the cached users whose cached membership Keycloak no longer reports; null when the caller may not see membership data.",
-            validate_default=True,
+            description="The organization's former members, the cached users whose cached membership Keycloak no longer reports. Visible to administrators and to callers carrying both an organization `realm-management` role and a user `realm-management` role (either alone is not enough, and the JWT `organizations` claim does not apply); empty for all other callers.",
         ),
-    ] = []
+    ]
     funder: Funder | None = None
     keycloak_organization_id: Annotated[
         UUID, Field(alias="keycloakOrganizationId", description="The Keycloak-assigned UUID of the organization.")
@@ -810,12 +809,11 @@ class Organization(BaseSchema):
         ),
     ] = None
     members: Annotated[
-        list[User] | None,
+        list[User],
         Field(
-            description="The organization's current cached members as cached users; null when the caller may not see membership data.",
-            validate_default=True,
+            description="The organization's current cached members as cached users. Visible to administrators; to callers carrying both an organization `realm-management` role and a user `realm-management` role (either alone is not enough); to members of the organization per the JWT `organizations` claim; and to holders of `view` (or `manage`) on a linked entity — the last two see active members only. Empty for all other callers."
         ),
-    ] = []
+    ]
 
 
 class OrganizationBundle(Bundle):

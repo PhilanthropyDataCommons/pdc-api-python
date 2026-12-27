@@ -146,7 +146,7 @@ sync_users_from_keycloak(admin_session)
 sync_organizations_from_keycloak(admin_session)
 ```
 
-`members` and `former_members` are `None` when the caller may not see membership, or when PDC has not yet synced the organization.
+`members` and `former_members` are empty when the caller may not see membership, or when PDC has not yet synced the organization.
 
 ## Permission grants
 

@@ -534,6 +534,14 @@ class TestOrganizations:
         with pytest.raises(PDCNotFoundError):
             get_organization_by_keycloak_id(api_session, keycloak_id=str(uuid.uuid4()))
 
+    def test_unsynced_organization_has_empty_member_lists(self, api_session, fresh_keycloak_org):
+        seed_funder(api_session, keycloak_organization_id=fresh_keycloak_org.id)
+
+        organization = get_organization_by_keycloak_id(api_session, keycloak_id=fresh_keycloak_org.id)
+
+        assert organization.members == []
+        assert organization.former_members == []
+
     def test_sync_from_keycloak_reports_organization_members(
         self,
         api_session,
@@ -552,7 +560,6 @@ class TestOrganizations:
         sync_organizations_from_keycloak(admin_api_session)
 
         organization = get_organization_by_keycloak_id(api_session, keycloak_id=fresh_keycloak_org.id)
-        assert organization.members is not None
         assert [(str(m.keycloak_user_id), m.disabled_at) for m in organization.members] == [(member.id, None)]
         assert fresh_keycloak_org.id in {str(o.keycloak_organization_id) for o in get_organizations(api_session)}
 
@@ -560,7 +567,6 @@ class TestOrganizations:
         sync_users_from_keycloak(admin_api_session)
 
         organization = get_organization_by_keycloak_id(api_session, keycloak_id=fresh_keycloak_org.id)
-        assert organization.members is not None
         assert [m.disabled_at is not None for m in organization.members] == [True]
 
 

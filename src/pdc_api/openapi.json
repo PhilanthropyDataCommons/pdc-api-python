@@ -3,7 +3,7 @@
   "info": {
     "title": "Philanthropy Data Commons API",
     "description": "An API for a common data platform to make the process of submitting data requests to funders less burdensome for changemakers seeking grants.",
-    "version": "0.43.0",
+    "version": "0.44.0",
     "license": {
       "name": "GNU Affero General Public License v3.0 only",
       "url": "https://spdx.org/licenses/AGPL-3.0-only.html"
@@ -86,6 +86,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -98,6 +101,12 @@
           "409": {
             "$ref": "#/components/responses/Conflict",
             "description": "There was a unique key conflict."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntity",
@@ -268,6 +277,12 @@
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
           }
@@ -348,6 +363,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -356,6 +374,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntity",
@@ -444,11 +468,20 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -533,6 +566,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -545,6 +581,12 @@
           "409": {
             "$ref": "#/components/responses/Conflict",
             "description": "There was a unique key conflict."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -599,7 +641,7 @@
       },
       "post": {
         "operationId": "addChangemaker",
-        "summary": "Adds a new changemaker, Keycloak organization ID is optional.",
+        "summary": "Adds a new changemaker. Only administrators or members of an organization can set its Keycloak organization ID.",
         "tags": [
           "Changemakers"
         ],
@@ -629,8 +671,21 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "The caller tried to link an organization without being an administrator or a member of that organization (per the JWT `organizations` claim)."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -738,6 +793,12 @@
           "404": {
             "$ref": "#/components/responses/NotFound",
             "description": "The given changemaker ID was not found."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -912,6 +973,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -920,6 +984,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -1046,6 +1116,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -1054,6 +1127,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntity",
@@ -1165,6 +1244,9 @@
             "$ref": "#/components/parameters/granteeOrganizationParam"
           },
           {
+            "$ref": "#/components/parameters/selfGrantedParam"
+          },
+          {
             "$ref": "#/components/parameters/permissionGrantSortParam"
           }
         ],
@@ -1236,6 +1318,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -1349,6 +1437,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntity"
@@ -1491,6 +1585,12 @@
           "403": {
             "$ref": "#/components/responses/Forbidden"
           },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
           }
@@ -1606,6 +1706,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -1741,6 +1847,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -1753,6 +1862,12 @@
           "409": {
             "$ref": "#/components/responses/Conflict",
             "description": "There was a unique key conflict."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -1839,6 +1954,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -1851,6 +1969,12 @@
           "409": {
             "$ref": "#/components/responses/Conflict",
             "description": "The proposal version references an application form or field that is not associated with the proposal."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -2001,6 +2125,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -2010,6 +2137,12 @@
           "404": {
             "$ref": "#/components/responses/NotFound",
             "description": "The base field could not be found."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -2158,11 +2291,20 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -2251,6 +2393,12 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -2405,11 +2553,20 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -2593,6 +2750,12 @@
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntity"
@@ -2841,6 +3004,12 @@
           "404": {
             "$ref": "#/components/responses/NotFound"
           },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
           }
@@ -2966,6 +3135,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -3101,6 +3276,12 @@
             "$ref": "#/components/responses/Conflict",
             "description": "There was a unique key conflict."
           },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
           }
@@ -3199,6 +3380,12 @@
           "404": {
             "$ref": "#/components/responses/NotFound",
             "description": "The specified changemaker could not be found, or the caller may not view it."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -3313,6 +3500,12 @@
           "404": {
             "$ref": "#/components/responses/NotFound",
             "description": "The initiative could not be found, or the caller may not view it."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -3433,6 +3626,12 @@
           "404": {
             "$ref": "#/components/responses/NotFound",
             "description": "The initiative, base field, or source could not be found, or the caller may not view it."
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "422": {
             "$ref": "#/components/responses/UnprocessableEntity",
@@ -3570,6 +3769,16 @@
             "$ref": "#/components/responses/NotFound",
             "description": "The initiative field value or source could not be found, or the caller may not view it."
           },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity",
+            "description": "The new value references a file that does not exist or is not owned by the authenticated user."
+          },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
           }
@@ -3650,6 +3859,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -3658,6 +3870,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -3715,7 +3933,7 @@
       "get": {
         "operationId": "getOrganizations",
         "summary": "Gets a list of organizations as cached from Keycloak.",
-        "description": "Returns the cached Keycloak organizations, each including its role bundle (changemaker, data provider, and/or funder) and its current cached members. The caller's JWT must carry the PDC-service `pdc-admin` realm role or at least one of the Keycloak `realm-management` organization-visibility roles (`view-organizations`, `manage-organizations`, or `manage-realm`).",
+        "description": "Returns the cached Keycloak organizations the caller can see, with their linked entities, names, and cached members; [see the full rules](https://philanthropydatacommons.org/user_and_org_data_synchronization#getting-users-and-organizations).",
         "tags": [
           "Organizations"
         ],
@@ -3842,6 +4060,7 @@
       "get": {
         "operationId": "getOrganizationByKeycloakId",
         "summary": "Gets a specific organization's related entities by PDC Keycloak Organization UUID.",
+        "description": "Returns the organization, its linked changemaker, data provider, and/or funder (embedded only for callers holding `view` on them), and its cached rosters; [see the full rules](https://philanthropydatacommons.org/user_and_org_data_synchronization#getting-users-and-organizations).",
         "tags": [
           "Organizations"
         ],
@@ -3948,6 +4167,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/InputValidation"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -3956,6 +4178,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -4068,6 +4296,12 @@
           },
           "409": {
             "$ref": "#/components/responses/Conflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -4201,6 +4435,12 @@
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           }
         }
       }
@@ -4301,6 +4541,12 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/ContentTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           }
         }
       }
@@ -4309,7 +4555,7 @@
       "get": {
         "operationId": "getUsers",
         "summary": "Gets a list of users.",
-        "description": "Returns the caller's own user record, and additionally every other user when the caller's JWT carries the PDC-service `pdc-admin` realm role or at least one of the Keycloak `realm-management` user-visibility roles (`query-users`, `view-users`, or `manage-users`).",
+        "description": "Returns the caller's own user record plus the cached users the caller can see through organization membership or linked-entity grants; [see the full rules](https://philanthropydatacommons.org/user_and_org_data_synchronization#getting-users-and-organizations).",
         "tags": [
           "Users"
         ],
@@ -4448,6 +4694,16 @@
           }
         }
       },
+      "ContentTooLarge": {
+        "description": "The request body is too large or has too many parameters.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PdcError"
+            }
+          }
+        }
+      },
       "Forbidden": {
         "description": "The specified resource exists and is viewable, but the authenticated user does not have permission to perform this action.",
         "content": {
@@ -4507,6 +4763,16 @@
             }
           }
         }
+      },
+      "UnsupportedMediaType": {
+        "description": "The request body uses an unsupported charset or content encoding.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PdcError"
+            }
+          }
+        }
       }
     },
     "parameters": {
@@ -4535,6 +4801,7 @@
         "schema": {
           "type": "integer",
           "minimum": 1,
+          "maximum": 1000,
           "default": 10
         },
         "in": "query",
@@ -4692,6 +4959,15 @@
         "required": false,
         "description": "Applies a filter based on permission grant grantee organization."
       },
+      "selfGrantedParam": {
+        "schema": {
+          "type": "boolean"
+        },
+        "in": "query",
+        "name": "selfGranted",
+        "required": false,
+        "description": "When `true`, limits results to permission grants whose grantee user is the user who created the grant. When `false`, omits those permission grants."
+      },
       "permissionGrantSortParam": {
         "schema": {
           "type": "string",
@@ -4737,7 +5013,9 @@
               "openid": "Use OpenID Connect (recommended).",
               "roles": "Read your roles (recommended).",
               "profile": "Read your profile (recommended).",
-              "kc-admin-api": "Access the Keycloak Admin REST API (required by the sync endpoints)."
+              "kc-admin-api": "Access the Keycloak Admin REST API (required by the sync endpoints).",
+              "organizations": "Pick one of your organizations during login (similar to Exchange).",
+              "organizations:*": "Include all of your organizations (for testing or troubleshooting)."
             }
           }
         }
@@ -6735,22 +7013,16 @@
             "nullable": true
           },
           "members": {
-            "description": "The organization's current cached members as cached users; null when the caller may not see membership data.",
-            "type": [
-              "array",
-              "null"
-            ],
+            "description": "The organization's current cached members as cached users. Visible to administrators; to callers carrying both an organization `realm-management` role and a user `realm-management` role (either alone is not enough); to members of the organization per the JWT `organizations` claim; and to holders of `view` (or `manage`) on a linked entity — the last two see active members only. Empty for all other callers.",
+            "type": "array",
             "items": {
               "$ref": "#/components/schemas/User"
             },
             "readOnly": true
           },
           "formerMembers": {
-            "description": "The organization's former members, the cached users whose cached membership Keycloak no longer reports; null when the caller may not see membership data.",
-            "type": [
-              "array",
-              "null"
-            ],
+            "description": "The organization's former members, the cached users whose cached membership Keycloak no longer reports. Visible to administrators and to callers carrying both an organization `realm-management` role and a user `realm-management` role (either alone is not enough, and the JWT `organizations` claim does not apply); empty for all other callers.",
+            "type": "array",
             "items": {
               "$ref": "#/components/schemas/User"
             },
@@ -6761,7 +7033,9 @@
           "keycloakOrganizationId",
           "changemaker",
           "dataProvider",
-          "funder"
+          "funder",
+          "members",
+          "formerMembers"
         ]
       },
       "OrganizationBundle": {
